@@ -17,32 +17,35 @@ func main() {
 	switch usePromt.Text() {
 	case "y":
 		clearOutput()
-    case "n":
-        fmt.Println("ok, quiting...")
-        clearOutput()
-        os.Exit(0)
-    default:
-        fmt.Println("ok, quiting...")
-        clearOutput()
-        os.Exit(0)
+	case "n":
+		quit()
+	default:
+		forcequit(0)
 	}
 }
 
 func clearOutput() {
-    var cmd *exec.Cmd
+	var cmd *exec.Cmd
 
-    switch runtime.GOOS {
-    case "windows":
-        cmd = exec.Command("cmd", "/c", "cls")
-    case "darwin", "linux":
-        cmd = exec.Command("clear")
-    default:
-        fmt.Println("Unsupported OS:", runtime.GOOS)
-        return
-    }
+	switch runtime.GOOS {
+	case "windows":
+		cmd = exec.Command("cmd", "/c", "cls")
+	case "darwin", "linux":
+		cmd = exec.Command("clear")
+	default:
+		fmt.Println("Unsupported OS:", runtime.GOOS)
+		return
+	}
 
-    cmd.Stdout = os.Stdout
-    if err := cmd.Run(); err != nil {
-        fmt.Println("Failed to clear output:", err)
-    }
+	cmd.Stdout = os.Stdout
+	if err := cmd.Run(); err != nil {
+		fmt.Println("Failed to clear output:", err)
+	}
+}
+func forcequit(code int) {
+	os.Exit(code)
+}
+func quit() {
+	fmt.Println("Quitting...")
+	os.Exit(0)
 }
